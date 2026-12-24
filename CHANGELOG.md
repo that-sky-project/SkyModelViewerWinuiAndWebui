@@ -4,6 +4,11 @@
 
 This log records user-facing changes. Changes not yet in a release are listed under Unreleased. See GitHub Releases for downloads and full commit messages. Dates use UTC+08:00.
 
+## [0.5.2-rc.3] - 2026-12-24
+
+- **仓库迁移：** GitHub 仓库迁移至 `that-sky-project`，同步更新双端「关于」弹窗、README、在线 WebUI 入口与发布链接。 / The GitHub repository moved to `that-sky-project`, with updated About links, README links, the online WebUI entry, and release links.
+- **持久化指南：** 精简 README 中的持久化说明，并将模型比例、光照预设与薄布透射等预览细节迁移到设置记忆指南。 / Simplified the README persistence summary and moved preview details (proportions, lighting presets, and thin-fabric transmission) into the settings persistence guide.
+
 ## [0.5.2-rc.2] - 2026-12-16
 
 - **关于弹窗交互统一：** 双端「关于」弹窗均将「关闭」按钮放到「复制诊断信息」右侧；点击复制后反馈文案在操作行下方以高度渐变动画展开，不再挤动按钮或预留空白。 / Both About popovers now place Close to the right of Copy diagnostics, and the feedback line expands below the action row with a height animation instead of shifting the buttons or leaving empty space.
