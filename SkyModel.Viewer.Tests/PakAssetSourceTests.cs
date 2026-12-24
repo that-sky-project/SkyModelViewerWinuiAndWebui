@@ -70,8 +70,8 @@ public sealed class PakAssetSourceTests
             Assert.Equal("Regional", resolver.ResolveMaterial("Shared_CompOcc.mesh")?.DiffuseTex);
             var cape = resolver.ResolveTexture("initial/Data/Meshes/Bin/Wing_CapeMC_CompOcc.mesh");
             Assert.EndsWith("/CharRampS21Deer.ktx", cape.RelativePath);
-            Assert.False(cape.DefaultDiffuseFlip(source.Kind));
-            Assert.True(cape.DefaultDiffuseFlip(SkyClientKind.Steam));
+            Assert.False(cape.DefaultDiffuseFlip());
+            Assert.False(cape.DefaultDiffuseFlip());
             var icons = await SkyModel.Core.Icons.SkyIconLibrary.LoadAsync(source);
             Assert.Equal(2, icons.Entries.Count);
             Assert.True(new SkyModel.Core.Icons.SkyMeshIconIndex(icons).Supports("Wing_CapeMC_CompOcc.mesh"));

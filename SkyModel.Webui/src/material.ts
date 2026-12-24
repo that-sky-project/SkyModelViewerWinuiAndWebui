@@ -128,7 +128,7 @@ export class MaterialResolver {
     material ??= await this.objectMaterial(entry, resources.shaders, options.signal, options.onProgress)
     if (!material?.diffuseTex) throw new TextureLoadError('textureNoMaterial')
     const image = await this.findImage(entry, material.diffuseTex, material.packageName, { ...options, reportReadFailure: true })
-    if (image) return { ...material, ...image, defaultFlip: defaultDiffuseFlip(this.kind, material.materialName, material.diffuseTex) }
+    if (image) return { ...material, ...image, defaultFlip: defaultDiffuseFlip() }
     throw new TextureLoadError('textureFileMissing', `${material.diffuseTex} → ${resources.images.get(material.diffuseTex.toLowerCase()) ?? material.diffuseTex}`)
   }
 

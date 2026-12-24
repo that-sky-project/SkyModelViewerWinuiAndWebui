@@ -12,9 +12,8 @@ public sealed record ResolvedTexture(
     string? RelativePath,
     string? Error)
 {
-    // Preserve explicit KTXorientation; this fallback only applies to the two verified CN materials.
-    public bool DefaultDiffuseFlip(Clients.SkyClientKind kind) => !(kind == Clients.SkyClientKind.Netease
-        && Material is { DiffuseTex: "CharRampS21Deer", Name: "CharSkyKid_Wing_CapeMC" or "CharSkyKid_Prop_MCAxolotl" });
+    // Preserve explicit KTXorientation; Sky KTX files without a tag use top-down V.
+    public bool DefaultDiffuseFlip() => false;
 }
 
 /// <summary>

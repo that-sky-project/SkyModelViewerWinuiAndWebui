@@ -16,7 +16,11 @@ export function parseMesh(buffer: ArrayBuffer): MeshData {
 
   const version = rawView.getInt32(0, true)
   const animated = raw[0x48] !== 0
-  const payloadOffset = version >= 0x20 ? 0x4e : 0x4a
+  const baseOffset = version >= 0x20 ? 0x4e : 0x4a
+  if (raw.length < baseOffset + 12) throw new Error('模型 payload 边界无效')
+  const markerCount = version >= 0x20 ? rawView.getInt32(0x4a, true) : 0
+  if (markerCount < 0 || markerCount > Math.floor((raw.length - baseOffset - 12) / 112)) throw new Error('模型标记数量无效')
+  const payloadOffset = baseOffset + markerCount * 112
   const compressed = rawView.getInt32(payloadOffset, true) !== 0
   const sourceSize = rawView.getInt32(payloadOffset + 4, true)
   const outputSize = rawView.getInt32(payloadOffset + 8, true)

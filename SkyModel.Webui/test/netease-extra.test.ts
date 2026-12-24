@@ -25,11 +25,11 @@ describe('regional overlays', () => {
     expect(icons.entries).toHaveLength(2); expect(icons.supports('UITestIconA')).toBe(true)
     expect(icons.regions?.get('UITestIconA')?.atlas).toBe('UIPackedAtlas1')
   })
-  it('finds a regional model by its compiled mesh suffix and scopes the UV fallback to the verified material', async () => {
+  it('falls back to unflipped V for every material without KTXorientation', async () => {
     const resolver = new MaterialResolver(assets, [], 'netease')
     const result = await resolver.resolveTexture({ path: 'initial/Data/Meshes/Bin/Prop_MCAxolotl_CompOcc.mesh', handle: await assets.getFileHandle('CharRampS21Deer.ktx') })
     expect(result).toMatchObject({ materialName: 'CharSkyKid_Prop_MCAxolotl', diffuseTex: 'CharRampS21Deer', defaultFlip: false })
-    expect(defaultDiffuseFlip('netease', 'AnotherOutfit', result.diffuseTex)).toBe(true)
-    expect(defaultDiffuseFlip('steam', result.materialName, result.diffuseTex)).toBe(true)
+    expect(defaultDiffuseFlip()).toBe(false)
+    expect(defaultDiffuseFlip()).toBe(false)
   })
 })

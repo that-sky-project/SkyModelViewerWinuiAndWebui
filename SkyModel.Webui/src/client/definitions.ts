@@ -18,8 +18,7 @@ export async function loadDefinitions(kind: ClientKind, table: string, read: (na
   return [...result.values()]
 }
 
-/** Only these material/atlas pairs were verified against game captures without a KTXorientation tag. */
-export function defaultDiffuseFlip(kind: ClientKind, name: string, diffuse: string) {
-  return !(kind === 'netease' && diffuse === 'CharRampS21Deer' &&
-    (name === 'CharSkyKid_Wing_CapeMC' || name === 'CharSkyKid_Prop_MCAxolotl'))
+/** Sky KTX files omit KTXorientation and store rows top-down; fallback must not flip V. */
+export function defaultDiffuseFlip() {
+  return false
 }

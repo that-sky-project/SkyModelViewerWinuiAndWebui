@@ -21,7 +21,19 @@ public static class TgcMeshReader
 
         var version = ReadInt32(raw, 0x00);
         var animated = raw[0x48] != 0;
-        var payloadOffset = version >= 0x20 ? 0x4e : 0x4a;
+        var baseOffset = version >= 0x20 ? 0x4e : 0x4a;
+        if (raw.Length < baseOffset + 12)
+        {
+            throw new InvalidDataException("Compressed payload bounds are invalid.");
+        }
+
+        var markerCount = version >= 0x20 ? ReadInt32(raw, 0x4a) : 0;
+        if (markerCount < 0 || markerCount > (raw.Length - baseOffset - 12) / 112)
+        {
+            throw new InvalidDataException("Mesh marker count is invalid.");
+        }
+
+        var payloadOffset = baseOffset + markerCount * 112;
 
         var isCompressed = ReadInt32(raw, payloadOffset);
         var compressedSize = ReadInt32(raw, payloadOffset + 4);
