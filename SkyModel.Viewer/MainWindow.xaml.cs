@@ -1414,6 +1414,21 @@ public sealed partial class MainWindow : Window
         return T(kind == SkyClientKind.Netease ? "shared.netease" : "shared.steam");
     }
 
+    private static Viewbox RestoreButtonContent(string text)
+    {
+        return new Viewbox
+        {
+            Stretch = Stretch.Uniform,
+            StretchDirection = StretchDirection.DownOnly,
+            Child = new TextBlock
+            {
+                Text = text,
+                FontSize = 12,
+                TextWrapping = TextWrapping.NoWrap,
+            },
+        };
+    }
+
     private void UpdateRestoreButtons()
     {
         var busy = _busyOperation != BusyOperation.None;
@@ -1421,8 +1436,8 @@ public sealed partial class MainWindow : Window
         var netease = SavedClients.Path(_settings, SkyClientKind.Netease);
         RestoreSteamButton.IsEnabled = !busy && !string.IsNullOrWhiteSpace(steam);
         RestoreNeteaseButton.IsEnabled = !busy && !string.IsNullOrWhiteSpace(netease);
-        RestoreSteamButton.Content = "↩️ " + T("shared.restore", ("client", ClientLabel(SkyClientKind.Steam))) + " 🌍";
-        RestoreNeteaseButton.Content = "↩️ " + T("shared.restore", ("client", ClientLabel(SkyClientKind.Netease))) + " 🏮";
+        RestoreSteamButton.Content = RestoreButtonContent("↩️ " + T("shared.restore", ("client", ClientLabel(SkyClientKind.Steam))) + " 🌍");
+        RestoreNeteaseButton.Content = RestoreButtonContent("↩️ " + T("shared.restore", ("client", ClientLabel(SkyClientKind.Netease))) + " 🏮");
         ToolTipService.SetToolTip(
             RestoreSteamButton,
             string.IsNullOrWhiteSpace(steam) ? T("shared.noSaved", ("client", ClientLabel(SkyClientKind.Steam))) : steam);

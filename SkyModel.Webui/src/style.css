@@ -1360,8 +1360,9 @@ canvas {
 /* ===== 分页 ===== */
 .page-size-row {
   display: flex;
-  align-items: center;
-  gap: 8px;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
   color: var(--muted);
   font-size: 12px;
 }
@@ -1531,4 +1532,5 @@ canvas {
 .model-list-heading { padding-top: 6px; border-top: 1px solid var(--border); }
 #count { color: var(--muted); font-size: 12px; }
 .model-search #filter { flex: 1 1 142px; min-width: 0; }
+.model-search { align-items: flex-end; }
 .render-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-inline-start: auto; }
