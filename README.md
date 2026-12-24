@@ -5,7 +5,7 @@
 # 🔭 Sky Model Viewer
 
 [![GitHub - FastAPI项目](https://img.shields.io/badge/GitHub-FastAPI%E9%A1%B9%E7%9B%AE-3776AB?logo=github&style=for-the-badge&labelColor=181717)](https://github.com/VincentZyuApps/skykid-height-cosmetic-image-draw-api) [![Gitee - FastAPI项目](https://img.shields.io/badge/Gitee-FastAPI%E9%A1%B9%E7%9B%AE-3776AB?logo=gitee&style=for-the-badge&labelColor=C71D23)](https://gitee.com/vincent-zyu/skykid-height-cosmetic-image-draw-api)<br>
-[![GitHub - WinUI & WebUI项目](https://img.shields.io/badge/GitHub-WinUI%20%26%20WebUI%E9%A1%B9%E7%9B%AE-F7DF1E?logo=github&style=for-the-badge&labelColor=181717)](https://github.com/VincentZyuApps/SkyModelViewerWinuiAndWebui) [![Gitee - WinUI & WebUI项目](https://img.shields.io/badge/Gitee-WinUI%20%26%20WebUI%E9%A1%B9%E7%9B%AE-F7DF1E?logo=gitee&style=for-the-badge&labelColor=C71D23)](https://gitee.com/vincent-zyu/SkyModelViewerWinuiAndWebui)<br>
+[![GitHub - WinUI & WebUI项目](https://img.shields.io/badge/GitHub-WinUI%20%26%20WebUI%E9%A1%B9%E7%9B%AE-F7DF1E?logo=github&style=for-the-badge&labelColor=181717)](https://github.com/that-sky-project/SkyModelViewerWinuiAndWebui) [![Gitee - WinUI & WebUI项目](https://img.shields.io/badge/Gitee-WinUI%20%26%20WebUI%E9%A1%B9%E7%9B%AE-F7DF1E?logo=gitee&style=for-the-badge&labelColor=C71D23)](https://gitee.com/vincent-zyu/SkyModelViewerWinuiAndWebui)<br>
 [![GitHub - Koishi插件](https://img.shields.io/badge/GitHub-Koishi%E6%8F%92%E4%BB%B6-5546A3?logo=github&style=for-the-badge&labelColor=181717)](https://github.com/VincentZyuApps/koishi-plugin-skykid-height-cosmetic-query) [![Gitee - Koishi插件](https://img.shields.io/badge/Gitee-Koishi%E6%8F%92%E4%BB%B6-5546A3?logo=gitee&style=for-the-badge&labelColor=C71D23)](https://gitee.com/vincent-zyu/koishi-plugin-skykid-height-cosmetic-query)<br>
 [![GitHub - VitePress文档页](https://img.shields.io/badge/GitHub-VitePress%E6%96%87%E6%A1%A3%E9%A1%B5-646CFF?logo=github&style=for-the-badge&labelColor=181717)](https://github.com/VincentZyuApps/skykid-height-cosmetic-image-query-vitepress-doc-page) [![Gitee - VitePress文档页](https://img.shields.io/badge/Gitee-VitePress%E6%96%87%E6%A1%A3%E9%A1%B5-646CFF?logo=gitee&style=for-the-badge&labelColor=C71D23)](https://gitee.com/vincent-zyu/skykid-height-cosmetic-image-query-vitepress-doc-page)
 
@@ -71,7 +71,7 @@ WebUI 支持通过本机 Vite 开发服务器运行，也可以构建为纯静�
 > 经实测，Firefox 尝试加载游戏目录时会直接报错；Chrome、Chromium 和 Edge 没有这种问题。推荐使用 Chromium 系浏览器，或改用 WinUI 桌面版。
 
 ```powershell
-git clone https://github.com/VincentZyuApps/SkyModelViewerWinuiAndWebui.git
+git clone https://github.com/that-sky-project/SkyModelViewerWinuiAndWebui.git
 cd SkyModelViewerWinuiAndWebui/SkyModel.Webui
 npm install
 npm run dev
@@ -89,7 +89,7 @@ WebUI 提供白模、颜色、线框、三栏左右和三栏上下五种视图�
 
 ### 🚀 GitHub Pages
 
-在线入口：<https://vincentzyuapps.github.io/SkyModelViewerWinuiAndWebui/>
+在线入口：<https://that-sky-project.github.io/SkyModelViewerWinuiAndWebui/>
 
 该页面只托管查看器代码，不包含游戏模型或贴图；仍需使用 Chrome / Edge 在本地选择 Sky 安装目录。
 
@@ -127,7 +127,7 @@ npm run dev -- --debug-console-log --debug-file-log --console-log-level=debug --
 
 ## 🪟 WinUI 应用：从 Releases 下载
 
-1. 打开 [GitHub Releases](https://github.com/VincentZyuApps/SkyModelViewerWinuiAndWebui/releases)。
+1. 打开 [GitHub Releases](https://github.com/that-sky-project/SkyModelViewerWinuiAndWebui/releases)。
 2. **安装版**：运行 `SkyModelViewer-<版本>-win-x64-setup.exe`。首次可选择当前用户可写的空目录，无需管理员权限；安装完成页可勾选创建桌面快捷方式，也可从开始菜单启动。后续安装包自动找到原目录并覆盖升级，保留 `settings.yaml` 和日志。
 3. **便携版**：也可以下载 `SkyModelViewer-<版本>-win-x64.zip`，完整解压后运行 `SkyModel.Viewer.exe`。安装器不会扫描或接管手动解压的目录。两种文件的摘要可在 Release 页面查看。
 4. 在应用中点击 **选择 Sky 安装目录**。在「寻找 Sky.exe」窗口中按 `Alt+D`，用 `Ctrl+V` 把[复制好的安装路径](#查找-sky-安装目录)粘贴到地址栏，按 `Enter` 跳转。选中 `Sky.exe` 并点击 **打开**，应用会自动开始索引。
