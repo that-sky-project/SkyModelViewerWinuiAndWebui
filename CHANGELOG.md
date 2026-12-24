@@ -4,6 +4,12 @@
 
 This log records user-facing changes. Changes not yet in a release are listed under Unreleased. See GitHub Releases for downloads and full commit messages. Dates use UTC+08:00.
 
+## [0.5.2-rc.5] - 2026-12-25
+
+- **仓库更名与链接同步：** 仓库更名为 `ThatSkyModelViewerWinuiAndWebui`，同步更新 GitHub/Gitee 链接、GitHub Pages 路径与文档引用。 / Renamed the repository to `ThatSkyModelViewerWinuiAndWebui` and updated GitHub/Gitee links, GitHub Pages base path, and documentation references.
+- **WinUI 侧栏与 emoji 修复：** 左侧栏加宽至 333，恢复按钮自适应宽度，TGC 国际服按钮的 🌍 emoji 不再被裁切。 / Widened the WinUI sidebar to 333 and made restore-button content auto-fit so the TGC global button's 🌍 emoji is no longer clipped.
+- **WebUI 每页显示布局：** 「每页显示」标签移到下拉框上方，与 WinUI 保持一致。 / Moved the WebUI per-page label above its dropdown to match WinUI.
+
 ## [0.5.2-rc.4] - 2026-12-25
 
 - **Issue #4 模型与贴图修复：** 读取带 marker 的 mesh payload 偏移，修复 `Wing_AP31StrawHat` 等 16 个 wing 模型“模型 payload 边界无效”；KTX 无方向元数据时默认不翻转 V，修正 `Horn_MCGoldenApple`、`Mask_MCVillager` 等贴图颜色。 / Fixed marker-aware mesh payload offsets for `Wing_AP31StrawHat` and 15 other wing models, and defaulted KTX textures without orientation metadata to unflipped V, restoring colors on `Horn_MCGoldenApple`, `Mask_MCVillager`, and other textured items.
