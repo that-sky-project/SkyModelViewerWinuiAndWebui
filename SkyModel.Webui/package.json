@@ -1,7 +1,7 @@
 {
   "name": "skymodel-webui",
   "private": true,
-  "version": "0.5.2-rc.3",
+  "version": "0.5.2-rc.4",
   "type": "module",
   "scripts": {
     "copy-wasm": "texture2ddecoder-copy-wasm public/wasm",

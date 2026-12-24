@@ -4,6 +4,11 @@
 
 This log records user-facing changes. Changes not yet in a release are listed under Unreleased. See GitHub Releases for downloads and full commit messages. Dates use UTC+08:00.
 
+## [0.5.2-rc.4] - 2026-12-25
+
+- **Issue #4 模型与贴图修复：** 读取带 marker 的 mesh payload 偏移，修复 `Wing_AP31StrawHat` 等 16 个 wing 模型“模型 payload 边界无效”；KTX 无方向元数据时默认不翻转 V，修正 `Horn_MCGoldenApple`、`Mask_MCVillager` 等贴图颜色。 / Fixed marker-aware mesh payload offsets for `Wing_AP31StrawHat` and 15 other wing models, and defaulted KTX textures without orientation metadata to unflipped V, restoring colors on `Horn_MCGoldenApple`, `Mask_MCVillager`, and other textured items.
+- **坐标轴统一：** WebUI 与 WinUI 的方向轴均锚定模型中心并统一长度与起点，WebUI 三视图不再偏移。 / Anchored direction axes to the model center in both WebUI and WinUI and unified their length and origin so WebUI comparison views no longer drift.
+
 ## [0.5.2-rc.3] - 2026-12-24
 
 - **仓库迁移：** GitHub 仓库迁移至 `that-sky-project`，同步更新双端「关于」弹窗、README、在线 WebUI 入口与发布链接。 / The GitHub repository moved to `that-sky-project`, with updated About links, README links, the online WebUI entry, and release links.
