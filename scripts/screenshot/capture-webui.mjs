@@ -1,11 +1,11 @@
 #!/usr/bin/env node
 // Capture the six README WebUI preview screenshots with a local Sky installation.
 // Default output: temp/screenshot/auto
-// Use --replace to move existing images from the output directory over docs/images/preview (no capture).
+// Use --replace to copy existing images from the output directory over docs/images/preview (no capture).
 import { spawn } from 'node:child_process'
 import { createRequire } from 'node:module'
 import { existsSync, readdirSync } from 'node:fs'
-import { copyFile, mkdir, readFile, readdir, stat, unlink } from 'node:fs/promises'
+import { copyFile, mkdir, readFile, readdir, stat } from 'node:fs/promises'
 import { dirname, join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
@@ -21,7 +21,7 @@ const scenes = [
   { slug: 'sunflower-pot', search: 'sunfl', model: 'CharSkyKid_Prop_Sunflower', mode: 'color', arrows: false, zoom: 1.55, viewport: { width: 1400, height: 1120 } },
   { slug: 'kizunaai-tv', search: 'kizu', model: 'Prop_KizunaAiTVBorder_CompOcc', mode: 'wire', arrows: false, zoom: 1.45, viewport: { width: 1440, height: 1120 } },
   { slug: 'rainbow-cape', search: 'rainbow', model: 'Wing_RainbowLight_StripAnim_CompOcc_ZipPos_ZipUvs_StripNorm', mode: 'triple-x', arrows: false, zoom: 1.7, viewport: { width: 2360, height: 1120 } },
-  { slug: 'deer-head', search: 'deer', model: 'Mask_AP02Deer_StripAnim_CompOcc_ZipPos_ZipUvs_StripNorm', mode: 'triple-y', arrows: false, zoom: 2.0, viewport: { width: 1520, height: 1160 } },
+  { slug: 'deer-head', search: 'deer', model: 'Mask_AP02Deer_StripAnim_CompOcc_ZipPos_ZipUvs_StripNorm', mode: 'triple-y', arrows: false, zoom: 1.9, viewport: { width: 1320, height: 1320 } },
   { slug: 'icons', search: 'Body_AP05DancerPants', model: 'Body_AP05DancerPants_StripAnim_CompOcc_ZipPos_ZipUvs_StripNorm', mode: 'triple-x', arrows: true, onlyIcons: true, openIcons: true, clearSearch: true, zoom: 1.25, viewport: { width: 2040, height: 1040 } },
 ]
 
@@ -56,7 +56,7 @@ function parseArgs(argv) {
   --list, --list-scenes List available scene slugs and exit
   --sky-root <dir>      Sky installation (Steam or NetEase); defaults to AGENTS.LOCAL.md Steam path
   --out <dir>           Output directory; default: temp/screenshot/auto
-  --replace             Move existing images from the output directory over docs/images/preview (no capture)
+  --replace             Copy existing images from the output directory over docs/images/preview (no capture)
   --headed              Run Chromium with a visible window
   --url <url>           Reuse an existing WebUI dev server; otherwise starts one
   --playwright <path>   Path to playwright/playwright-core module (or PLAYWRIGHT_MODULE)
@@ -212,7 +212,6 @@ async function main() {
         continue
       }
       await copyFile(source, target)
-      await unlink(source)
       replaced++
       console.log(`Replaced ${file}`)
     }

@@ -42,7 +42,7 @@ $scenes = @(
     @{ Slug = 'sunflower-pot'; Search = 'sunfl'; Model = 'CharSkyKid_Prop_Sunflower'; Mode = 'ColorModeButton'; Arrows = $false; OnlyIcons = $false; OpenIcons = $false; Zoom = 1.4; Width = 1180; Height = 1040 },
     @{ Slug = 'kizunaai-tv'; Search = 'kizu'; Model = 'Prop_KizunaAiTVBorder_CompOcc'; Mode = 'WireModeButton'; Arrows = $false; OnlyIcons = $false; OpenIcons = $false; Zoom = 1.4; Width = 1180; Height = 1040 },
     @{ Slug = 'rainbow-cape'; Search = 'rainbow'; Model = 'Wing_RainbowLight_StripAnim_CompOcc_ZipPos_ZipUvs_StripNorm'; Mode = 'CompareHorizontalModeButton'; Arrows = $false; OnlyIcons = $false; OpenIcons = $false; Zoom = 1.6; Width = 1880; Height = 1020 },
-    @{ Slug = 'deer-head'; Search = 'deer'; Model = 'Mask_AP02Deer_StripAnim_CompOcc_ZipPos_ZipUvs_StripNorm'; Mode = 'CompareVerticalModeButton'; Arrows = $false; OnlyIcons = $false; OpenIcons = $false; Zoom = 1.7; Width = 1120; Height = 1020 },
+    @{ Slug = 'deer-head'; Search = 'deer'; Model = 'Mask_AP02Deer_StripAnim_CompOcc_ZipPos_ZipUvs_StripNorm'; Mode = 'CompareVerticalModeButton'; Arrows = $false; OnlyIcons = $false; OpenIcons = $false; Zoom = 1.9; Width = 980; Height = 1020 },
     @{ Slug = 'icons'; Search = 'Body_AP05ActorPants'; Model = 'Body_AP05ActorPants_StripAnim_CompOcc_ZipPos_ZipUvs_StripNorm'; Mode = 'CompareHorizontalModeButton'; Arrows = $true; OnlyIcons = $true; OpenIcons = $true; Zoom = 1.4; Width = 1880; Height = 1020 }
 )
 
@@ -79,8 +79,7 @@ if ($Replace) {
             continue
         }
         try {
-            if (Test-Path -LiteralPath $target) { Remove-Item -LiteralPath $target -Force }
-            Move-Item -LiteralPath $source -Destination $target -Force
+            Copy-Item -LiteralPath $source -Destination $target -Force
             Write-Output "Replaced $file"
             $replaced++
         } catch {
@@ -147,8 +146,17 @@ public static class ScreenshotNative
     [DllImport("user32.dll", CharSet = CharSet.Unicode)] static extern IntPtr LoadKeyboardLayout(string pwszKLID, uint flags);
     [DllImport("user32.dll")] static extern bool PostMessage(IntPtr hWnd, uint msg, IntPtr wParam, IntPtr lParam);
     [DllImport("user32.dll")] static extern void mouse_event(uint flags, uint dx, uint dy, uint data, UIntPtr extraInfo);
+    [DllImport("user32.dll")] static extern int GetSystemMetrics(int index);
 
-    public static void MoveCursorAway() { try { SetCursorPos(0, 0); } catch { } }
+    public static void MoveCursorAway(IntPtr hwnd)
+    {
+        try
+        {
+            int[] b = GetBounds(hwnd);
+            SetCursorPos(b[0] + b[2] / 2, b[1] + b[3] - 18);
+        }
+        catch { }
+    }
 
     public static void ClickAt(int x, int y)
     {
@@ -161,6 +169,31 @@ public static class ScreenshotNative
     {
         SetCursorPos(x, y);
         mouse_event(0x0800, 0, 0, unchecked((uint)delta), UIntPtr.Zero);
+    }
+
+    public static void MiddleDrag(int x1, int y1, int x2, int y2)
+    {
+        SetCursorPos(x1, y1);
+        System.Threading.Thread.Sleep(80);
+        mouse_event(0x0020, 0, 0, 0, UIntPtr.Zero);
+        System.Threading.Thread.Sleep(80);
+        int dx = x2 - x1;
+        int dy = y2 - y1;
+        int sw = Math.Max(1, GetSystemMetrics(0) - 1);
+        int sh = Math.Max(1, GetSystemMetrics(1) - 1);
+        const int steps = 16;
+        for (int i = 1; i <= steps; i++)
+        {
+            int tx = x1 + dx * i / steps;
+            int ty = y1 + dy * i / steps;
+            uint ax = (uint)Math.Max(0, Math.Min(65535, tx * 65535 / sw));
+            uint ay = (uint)Math.Max(0, Math.Min(65535, ty * 65535 / sh));
+            mouse_event(0x8001, ax, ay, 0, UIntPtr.Zero);
+            System.Threading.Thread.Sleep(16);
+        }
+        System.Threading.Thread.Sleep(80);
+        mouse_event(0x0040, 0, 0, 0, UIntPtr.Zero);
+        System.Threading.Thread.Sleep(80);
     }
 
     public static void UseEnglishInput(IntPtr hwnd)
@@ -429,6 +462,32 @@ function Set-ShowArrows([bool]$On) {
     $script:arrowsState = $On
 }
 
+function Get-PreviewCenter {
+    try {
+        $panel = Find-ById 'PreviewPanel' 2
+        $rect = $panel.Current.BoundingRectangle
+        if ($rect.Width -gt 0 -and $rect.Height -gt 0) {
+            return @([int]($rect.Left + $rect.Width / 2), [int]($rect.Top + $rect.Height / 2))
+        }
+    } catch { }
+    $b = [ScreenshotNative]::GetBounds($script:proc.MainWindowHandle)
+    return @([int]($b[0] + 320 + 24 + ($b[2] - 344) / 2), [int]($b[1] + 52 + ($b[3] - 52) / 2))
+}
+
+function Rotate-Preview180 {
+    [ScreenshotNative]::Focus($script:proc.MainWindowHandle) | Out-Null
+    Start-Sleep -Milliseconds 300
+    $center = Get-PreviewCenter
+    $cx = $center[0]
+    $cy = $center[1]
+    # Orbit changes yaw by -deltaX * 0.01 rad. Total 315 px left = pi radians.
+    for ($i = 0; $i -lt 3; $i++) {
+        [ScreenshotNative]::MiddleDrag($cx, $cy, $cx - 105, $cy)
+    }
+    [ScreenshotNative]::MoveCursorAway($script:proc.MainWindowHandle) | Out-Null
+    Start-Sleep -Milliseconds 300
+}
+
 function Zoom-Preview([double]$Factor) {
     if ($Factor -le 1.0001) { return }
     $delta = [int][Math]::Round([Math]::Log($Factor) / 0.0012)
@@ -449,7 +508,7 @@ function Zoom-Preview([double]$Factor) {
     }
     [ScreenshotNative]::WheelAt($x, $y, $delta)
     Start-Sleep -Milliseconds 500
-    [ScreenshotNative]::MoveCursorAway() | Out-Null
+    [ScreenshotNative]::MoveCursorAway($script:proc.MainWindowHandle) | Out-Null
     Start-Sleep -Milliseconds 300
 }
 
@@ -551,6 +610,9 @@ try {
         Zoom-Preview ([double]$scene.Zoom)
         if ($scene.OpenIcons) {
             Set-Search ''
+            [ScreenshotNative]::UseEnglishInput($script:proc.MainWindowHandle) | Out-Null
+            [ScreenshotNative]::Focus($script:proc.MainWindowHandle) | Out-Null
+            Start-Sleep -Milliseconds 300
             $icons = Find-ById 'IconsButton' 10
             $iconRect = $icons.Current.BoundingRectangle
             if ($iconRect.Width -gt 0 -and $iconRect.Height -gt 0) {
@@ -573,12 +635,13 @@ try {
                 Start-Sleep -Milliseconds 500
             }
             if (-not $ready) { throw 'Timed out waiting for WinUI icon overlay.' }
-            [ScreenshotNative]::MoveCursorAway() | Out-Null
+            [ScreenshotNative]::UseEnglishInput($script:proc.MainWindowHandle) | Out-Null
+            [ScreenshotNative]::MoveCursorAway($script:proc.MainWindowHandle) | Out-Null
             Start-Sleep -Seconds 2
         }
         Wait-NotificationGone
 
-        [ScreenshotNative]::MoveCursorAway() | Out-Null
+        [ScreenshotNative]::MoveCursorAway($script:proc.MainWindowHandle) | Out-Null
         [ScreenshotNative]::Focus($script:proc.MainWindowHandle) | Out-Null
         Start-Sleep -Milliseconds 1200
         $file = "preview.winui.vortice.d3d11.$($scene.Slug).png"
