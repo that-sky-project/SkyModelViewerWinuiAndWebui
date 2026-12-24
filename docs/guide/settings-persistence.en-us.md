@@ -2,7 +2,17 @@
 
 [简体中文](settings-persistence.md) · [Back to the README](../../README.en-us.md)
 
-As of `0.5.1-rc.2`, **neither WebUI nor WinUI saves render settings between sessions**. Adjustments stay in effect when you switch models or Sky clients, or close the settings pane. Refresh or reopen the WebUI, or restart WinUI, to start from the defaults. Older saved lighting, custom presets, and orbit inversions are no longer read.
+In the latest version, **neither WebUI nor WinUI saves render settings between sessions**. Adjustments stay in effect when you switch models or Sky clients, or close the settings pane. Refresh or reopen the WebUI, or restart WinUI, to start from the defaults. Older saved lighting, custom presets, and orbit inversions are no longer read.
+
+## 🎛️ Preview cloth in either viewer
+
+Open **Render settings → Model proportions** to adjust width (X) and depth (Z) without changing height. **Default proportions** are 122% / 105% in WebUI and 112% / 105% in WinUI; **Original proportions** are 100% / 100% in both. In **View & guides**, you can frame the model from the front, back, left, right, top, or bottom, toggle axis arrows, and invert orbit controls.
+
+Load a textured model and switch to **Texture**. In the lighting presets, **Default** has its own row for light levels, warmth and direction. The next two rows offer **Day · Cool / Day · Warm** and **Night · Cool / Night · Warm**. All four scene lights support softness, transmission and exposure. **Custom** on the last row recalls your manual lighting adjustments from this session. Toggling **Raw texture (no lighting)** preserves them.
+
+To compare light passing through a sleeve, choose **Night · Cool** and move **Backlight transmission** from **35%** to **0%** and back. Only models with verified thin-fabric regions respond to transmission; the fabric stays opaque.
+
+Verified regions include the sleeves and hems of **Ivory Overalls**, the trim and sash of **Rainbow Dark**, and the shirt of **Rainbow Light**. On other models or when the mask is missing, only transmission has no effect; softness and exposure still work. This changes only the preview, not your local assets, and does not reproduce the game's scene lighting.
 
 ## 💾 Remembered preferences
 
