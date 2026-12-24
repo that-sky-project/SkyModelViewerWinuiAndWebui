@@ -1,6 +1,6 @@
 import { defineConfig } from 'vite'
 
-const base = process.env.GH_PAGES ? '/SkyModelViewerWinuiAndWebui/' : '/'
+const base = process.env.GH_PAGES ? '/ThatSkyModelViewerWinuiAndWebui/' : '/'
 
 export default defineConfig({
   base,

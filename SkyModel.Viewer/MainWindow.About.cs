@@ -17,7 +17,7 @@ namespace SkyModel.Viewer;
 
 public sealed partial class MainWindow
 {
-    private const string ProjectUrl = "https://github.com/that-sky-project/SkyModelViewerWinuiAndWebui";
+    private const string ProjectUrl = "https://github.com/that-sky-project/ThatSkyModelViewerWinuiAndWebui";
     private static readonly string ProductVersion = typeof(MainWindow).Assembly
         .GetCustomAttribute<AssemblyInformationalVersionAttribute>()?.InformationalVersion ?? "Unknown";
 

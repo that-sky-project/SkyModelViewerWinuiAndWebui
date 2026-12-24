@@ -1,6 +1,6 @@
 # 更新日志 / Changelog
 
-这里记录对用户可见的变化，尚未发布的改动单列在「未发布」。每个版本的完整提交记录和下载文件见 [GitHub Releases](https://github.com/that-sky-project/SkyModelViewerWinuiAndWebui/releases)。日期使用北京时间（UTC+08:00）。
+这里记录对用户可见的变化，尚未发布的改动单列在「未发布」。每个版本的完整提交记录和下载文件见 [GitHub Releases](https://github.com/that-sky-project/ThatSkyModelViewerWinuiAndWebui/releases)。日期使用北京时间（UTC+08:00）。
 
 This log records user-facing changes. Changes not yet in a release are listed under Unreleased. See GitHub Releases for downloads and full commit messages. Dates use UTC+08:00.
 

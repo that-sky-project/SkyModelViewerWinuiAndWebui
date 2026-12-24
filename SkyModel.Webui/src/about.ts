@@ -2,7 +2,7 @@ import { version } from '../package.json'
 import { t } from './i18n'
 import { log } from './logger'
 
-const project = 'https://github.com/that-sky-project/SkyModelViewerWinuiAndWebui'
+const project = 'https://github.com/that-sky-project/ThatSkyModelViewerWinuiAndWebui'
 
 type AboutOptions = {
   captureDiagnostics: () => string

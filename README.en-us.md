@@ -5,7 +5,7 @@
 # 🔭 Sky Model Viewer
 
 [![GitHub - FastAPI项目](https://img.shields.io/badge/GitHub-FastAPI%E9%A1%B9%E7%9B%AE-3776AB?logo=github&style=for-the-badge&labelColor=181717)](https://github.com/VincentZyuApps/skykid-height-cosmetic-image-draw-api) [![Gitee - FastAPI项目](https://img.shields.io/badge/Gitee-FastAPI%E9%A1%B9%E7%9B%AE-3776AB?logo=gitee&style=for-the-badge&labelColor=C71D23)](https://gitee.com/vincent-zyu/skykid-height-cosmetic-image-draw-api)<br>
-[![GitHub - WinUI & WebUI项目](https://img.shields.io/badge/GitHub-WinUI%20%26%20WebUI%E9%A1%B9%E7%9B%AE-F7DF1E?logo=github&style=for-the-badge&labelColor=181717)](https://github.com/that-sky-project/SkyModelViewerWinuiAndWebui) [![Gitee - WinUI & WebUI项目](https://img.shields.io/badge/Gitee-WinUI%20%26%20WebUI%E9%A1%B9%E7%9B%AE-F7DF1E?logo=gitee&style=for-the-badge&labelColor=C71D23)](https://gitee.com/vincent-zyu/SkyModelViewerWinuiAndWebui)<br>
+[![GitHub - WinUI & WebUI项目](https://img.shields.io/badge/GitHub-WinUI%20%26%20WebUI%E9%A1%B9%E7%9B%AE-F7DF1E?logo=github&style=for-the-badge&labelColor=181717)](https://github.com/that-sky-project/ThatSkyModelViewerWinuiAndWebui) [![Gitee - WinUI & WebUI项目](https://img.shields.io/badge/Gitee-WinUI%20%26%20WebUI%E9%A1%B9%E7%9B%AE-F7DF1E?logo=gitee&style=for-the-badge&labelColor=C71D23)](https://gitee.com/vincent-zyu/ThatSkyModelViewerWinuiAndWebui)<br>
 [![GitHub - Koishi插件](https://img.shields.io/badge/GitHub-Koishi%E6%8F%92%E4%BB%B6-5546A3?logo=github&style=for-the-badge&labelColor=181717)](https://github.com/VincentZyuApps/koishi-plugin-skykid-height-cosmetic-query) [![Gitee - Koishi插件](https://img.shields.io/badge/Gitee-Koishi%E6%8F%92%E4%BB%B6-5546A3?logo=gitee&style=for-the-badge&labelColor=C71D23)](https://gitee.com/vincent-zyu/koishi-plugin-skykid-height-cosmetic-query)<br>
 [![GitHub - VitePress文档页](https://img.shields.io/badge/GitHub-VitePress%E6%96%87%E6%A1%A3%E9%A1%B5-646CFF?logo=github&style=for-the-badge&labelColor=181717)](https://github.com/VincentZyuApps/skykid-height-cosmetic-image-query-vitepress-doc-page) [![Gitee - VitePress文档页](https://img.shields.io/badge/Gitee-VitePress%E6%96%87%E6%A1%A3%E9%A1%B5-646CFF?logo=gitee&style=for-the-badge&labelColor=C71D23)](https://gitee.com/vincent-zyu/skykid-height-cosmetic-image-query-vitepress-doc-page)
 
@@ -71,8 +71,8 @@ Requirements:
 > In testing, Firefox failed when loading the game folder, while Chrome, Chromium, and Edge worked normally. We recommend a Chromium-based browser or the WinUI desktop app.
 
 ```powershell
-git clone https://github.com/that-sky-project/SkyModelViewerWinuiAndWebui.git
-cd SkyModelViewerWinuiAndWebui/SkyModel.Webui
+git clone https://github.com/that-sky-project/ThatSkyModelViewerWinuiAndWebui.git
+cd ThatSkyModelViewerWinuiAndWebui/SkyModel.Webui
 npm install
 npm run dev
 ```
@@ -89,7 +89,7 @@ Local icons: Steam clients extract warm item icons from `UIPackedAtlas.lua` and 
 
 ### 🚀 GitHub Pages
 
-Online entry: <https://that-sky-project.github.io/SkyModelViewerWinuiAndWebui/>
+Online entry: <https://that-sky-project.github.io/ThatSkyModelViewerWinuiAndWebui/>
 
 The hosted page contains only the viewer code, not game models or textures. Use Chrome or Edge and select your local Sky installation directory there.
 
@@ -127,7 +127,7 @@ File logs rotate at 10 MiB and retain only the newest five files. Directory prio
 
 ## 🪟 WinUI app: download from Releases
 
-1. Open [GitHub Releases](https://github.com/that-sky-project/SkyModelViewerWinuiAndWebui/releases).
+1. Open [GitHub Releases](https://github.com/that-sky-project/ThatSkyModelViewerWinuiAndWebui/releases).
 2. **Installer:** Run `SkyModelViewer-<version>-win-x64-setup.exe`. You can choose an empty, writable folder on first install without administrator rights. Launch from the Start menu, or opt into a desktop shortcut on the final setup page. Later installers reuse the original directory and preserve `settings.yaml` and logs.
 3. **Portable:** Alternatively, download `SkyModelViewer-<version>-win-x64.zip`, extract the complete archive, and run `SkyModel.Viewer.exe`. Setup does not scan for or take over extracted copies. GitHub shows the digest for both files on the Release page.
 4. Click **Choose Sky folder**. In the **Find Sky.exe** dialog, press `Alt+D` and use `Ctrl+V` to paste the [copied installation path](#find-the-sky-installation-folder) into the address bar. Press `Enter` to go there, then select `Sky.exe` and click **Open**. The app starts indexing automatically.

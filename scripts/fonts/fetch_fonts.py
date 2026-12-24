@@ -5,7 +5,7 @@ small. Instead it lives as an asset on a dedicated release tag and is downloaded
 on demand for local builds and CI.
 
 Default source (override with --url or SKY_FONT_URL):
-  https://github.com/that-sky-project/SkyModelViewerWinuiAndWebui/releases/download/fonts-v1/LXGWWenKai-Regular.ttf
+  https://github.com/that-sky-project/ThatSkyModelViewerWinuiAndWebui/releases/download/fonts-v1/LXGWWenKai-Regular.ttf
 
 Usage:
   uv run python scripts/fonts/fetch_fonts.py            # download if missing
@@ -23,7 +23,7 @@ REPO_ROOT = Path(__file__).resolve().parents[2]
 FONT_DIR = REPO_ROOT / "SkyModel.Viewer" / "Fonts"
 FONT_NAME = "LXGWWenKai-Regular.ttf"
 DEFAULT_URL = (
-    "https://github.com/that-sky-project/SkyModelViewerWinuiAndWebui/"
+    "https://github.com/that-sky-project/ThatSkyModelViewerWinuiAndWebui/"
     "releases/download/fonts-v1/LXGWWenKai-Regular.ttf"
 )
 
