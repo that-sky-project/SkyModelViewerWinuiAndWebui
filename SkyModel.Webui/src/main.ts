@@ -1352,6 +1352,7 @@ function show(data: MeshData, entry: MeshEntry) {
   const geometry = new THREE.BufferGeometry(); geometry.setAttribute('position', new THREE.BufferAttribute(data.positions, 3)); geometry.setAttribute('uv', new THREE.BufferAttribute(data.uvs, 2)); geometry.setIndex(new THREE.BufferAttribute(data.indices, 1)); geometry.computeVertexNormals(); geometry.computeBoundingSphere()
   geometry.computeBoundingBox(); texturePreview.setBounds(geometry.boundingBox!, geometry.boundingSphere!.radius)
   current = new THREE.Mesh(geometry, materialForMode()); scene.add(current)
+  directionArrows.position.copy(geometry.boundingSphere!.center)
   directionArrows.scale.setScalar(Math.max(geometry.boundingSphere!.radius * 0.4, 0.01))
   setProportions(proportions)
   framePreview(new THREE.Vector3(1, 1, 1).normalize())
