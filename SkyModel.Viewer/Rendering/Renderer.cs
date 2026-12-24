@@ -600,7 +600,7 @@ internal sealed unsafe class PreviewRenderer : IDisposable
         var up = Vector3.Normalize(Vector3.Cross(axis, right));
         var side = Vector3.Normalize(Vector3.Cross(up, axis));
         var tip = origin + axis * length;
-        var shaftStart = origin + axis * (length * 0.05f);
+        var shaftStart = origin;
         var shaftEnd = origin + axis * (length * 0.85f);
         var p0 = shaftStart - side * thickness + up * thickness;
         var p1 = shaftStart - side * thickness - up * thickness;
